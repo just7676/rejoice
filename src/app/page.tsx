@@ -19,8 +19,8 @@ import { RecommendationCard } from '@/components/recommendation-card';
 
 const formSchema = z.object({
   feelings: z.string()
-    .min(10, { message: 'Please share a little more about how you feel.' })
-    .max(500, { message: 'Please keep your message under 500 characters.' }),
+    .min(10, { message: 'Veuillez en dire un peu plus sur ce que vous ressentez.' })
+    .max(500, { message: 'Veuillez garder votre message en dessous de 500 caractères.' }),
 });
 
 export default function Home() {
@@ -54,16 +54,16 @@ export default function Home() {
     <main className="flex flex-col items-center min-h-screen p-4 sm:p-8 md:p-12 font-body">
       <div className="w-full max-w-4xl mx-auto flex flex-col items-center text-center space-y-8">
         <header className="space-y-2">
-          <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary-foreground bg-primary/90 px-6 py-2 rounded-lg shadow-lg">Rejoice</h1>
+          <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary-foreground bg-primary/90 px-6 py-2 rounded-lg shadow-lg">Réjouis-toi</h1>
           <p className="text-lg text-muted-foreground max-w-2xl">
-            Feeling a certain way? Share your thoughts, and let us bring some light to your day with personalized recommendations.
+            Vous vous sentez d'une certaine manière ? Partagez vos pensées, et laissez-nous illuminer votre journée avec des recommandations personnalisées.
           </p>
         </header>
 
         <Card className="w-full max-w-2xl shadow-lg">
           <CardHeader>
-            <CardTitle className="font-headline text-2xl">How are you feeling today?</CardTitle>
-            <CardDescription>Describe your current mood or what's on your mind.</CardDescription>
+            <CardTitle className="font-headline text-2xl">Comment vous sentez-vous aujourd'hui ?</CardTitle>
+            <CardDescription>Décrivez votre humeur actuelle ou ce qui vous préoccupe.</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -75,7 +75,7 @@ export default function Home() {
                     <FormItem>
                       <FormControl>
                         <Textarea
-                          placeholder="For example: 'I'm feeling a bit lonely today' or 'I'm excited about a new project!'"
+                          placeholder="Par exemple : 'Je me sens un peu seul aujourd'hui' ou 'Je suis enthousiasmé par un nouveau projet !'"
                           className="resize-none"
                           rows={4}
                           {...field}
@@ -87,7 +87,7 @@ export default function Home() {
                 />
                 <Button type="submit" disabled={isLoading} className="w-full">
                   {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  {isLoading ? 'Finding Recommendations...' : 'Get Recommendations'}
+                  {isLoading ? 'Recherche de recommandations...' : 'Obtenir des recommandations'}
                 </Button>
               </form>
             </Form>
@@ -100,16 +100,16 @@ export default function Home() {
             {error && (
               <Alert variant="destructive" className="w-full max-w-2xl mx-auto">
                 <AlertTriangle className="h-4 w-4" />
-                <AlertTitle>Error</AlertTitle>
+                <AlertTitle>Erreur</AlertTitle>
                 <AlertDescription>{error}</AlertDescription>
               </Alert>
             )}
 
             {recommendations && (
               <section className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 animate-in fade-in-0 slide-in-from-bottom-10 duration-700">
-                <RecommendationCard icon={Music} title="Songs" items={recommendations.songs} />
+                <RecommendationCard icon={Music} title="Chansons" items={recommendations.songs} />
                 <RecommendationCard icon={Film} title="Films" items={recommendations.films} />
-                <RecommendationCard icon={BookOpen} title="Bible Verses" items={recommendations.bibleVerses} />
+                <RecommendationCard icon={BookOpen} title="Versets bibliques" items={recommendations.bibleVerses} />
               </section>
             )}
         </div>

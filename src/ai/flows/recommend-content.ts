@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview This file defines a Genkit flow for recommending songs, films, and Bible verses based on sentiment analysis of user input.
@@ -30,7 +31,7 @@ const prompt = ai.definePrompt({
   name: 'recommendContentPrompt',
   input: {schema: RecommendContentInputSchema},
   output: {schema: RecommendContentOutputSchema},
-  prompt: `Based on the user's feelings described below, recommend 5 songs, 5 films, and 5 Bible verses that resonate with those feelings.
+  prompt: `En fonction des sentiments de l'utilisateur décrits ci-dessous, recommandez 5 chansons, 5 films et 5 versets bibliques qui correspondent à ces sentiments. La réponse doit être en français.
 
 User Input: {{{userInput}}}
 

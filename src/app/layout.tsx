@@ -4,8 +4,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Rejoice Recommender',
-  description: 'Get personalized recommendations for music, films, and Bible verses based on your mood.',
+  title: 'Recommande-Joie',
+  description: 'Obtenez des recommandations personnalisées de musique, de films et de versets bibliques en fonction de votre humeur.',
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
